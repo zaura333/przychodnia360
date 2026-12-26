@@ -42,6 +42,33 @@ src/shared/test/           MSW, fabryki danych, renderWithProviders, pomocnik ax
 e2e/                       testy Playwright (smoke, CSP)
 ```
 
+## Marka: kolory i czcionki
+
+> Założenia identyfikacji wizualnej. **Nie są jeszcze wdrożone w kodzie**: aktualne tokeny są w `styles/globals.css`, a aplikacja używa czcionek systemowych.
+
+### Kolory
+
+| Kolor     | Zastosowanie                 | Kontrast z białym |
+| --------- | ---------------------------- | ----------------- |
+| `#2367ff` | niebieski, podstawowy        | 4,71:1            |
+| `#279600` | zielony                      | 3,85:1            |
+| `#ff8234` | pomarańczowy                 | 2,47:1            |
+| `#ffffff` | biały                        | -                 |
+| `#0f317d` | granat, gdy trzeba kontrastu | 11,96:1           |
+| `#6d9aff` | jasnoniebieski, jak wyżej    | 2,72:1            |
+| `#000000` | czarny                       | 21:1              |
+
+Zwykły tekst wymaga kontrastu 4,5:1, a duży tekst i elementy graficzne 3:1. Na białym tle zielony nie nadaje się więc do drobnego tekstu, a pomarańczowy do tekstu ani ikon niosących informację. `#6d9aff` sprawdza się na ciemnym tle (6,88:1 na `#0b1220`).
+
+### Czcionki
+
+| Czcionka  | Zastosowanie                      |
+| --------- | --------------------------------- |
+| Lexend    | tytuły, nagłówki                  |
+| Open Sans | tekst, mniejsze tytuły i nagłówki |
+
+Czcionki muszą być serwowane z naszej domeny (CSP `font-src 'self'`).
+
 ## Zasady bezpieczeństwa
 
 - **Token dostępu tylko w pamięci** (`tokenStore`), nigdy w `localStorage` ani `sessionStorage`. Sesję odtwarza ciasteczko `HttpOnly` przez `refresh`.
