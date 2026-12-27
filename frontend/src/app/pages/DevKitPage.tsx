@@ -4,14 +4,15 @@ import { Badge, Skeleton } from '@/shared/ui/display';
 import { Input, Label, Select, Textarea } from '@/shared/ui/fields';
 import { EmptyState } from '@/shared/ui/query-state';
 import { useNotify } from '@/shared/ui/toaster';
+import { PageContainer } from '@/shared/ui/page-container';
 
 /** Strona próbna (tylko import.meta.env.DEV): przegląd komponentów w obu motywach. */
 export function Component() {
   const { preference, setPreference } = useTheme();
   const notify = useNotify();
   return (
-    <main className="mx-auto flex max-w-3xl flex-col gap-6 p-8">
-      <h1 className="text-2xl font-semibold">Przegląd komponentów (dev)</h1>
+    <PageContainer className="flex flex-col gap-6">
+      <h1 className="text-xl md:text-2xl font-semibold">Przegląd komponentów (dev)</h1>
       <section aria-label="Motyw" className="flex gap-2">
         {(['light', 'dark', 'system'] as const).map((p) => (
           <Button
@@ -62,6 +63,6 @@ export function Component() {
           Pokaż powiadomienie
         </Button>
       </section>
-    </main>
+    </PageContainer>
   );
 }

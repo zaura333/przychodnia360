@@ -10,6 +10,7 @@ import { Select } from '@/shared/ui/fields';
 import { FormField } from '@/shared/ui/form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/shared/ui/overlays';
 import { QueryState } from '@/shared/ui/query-state';
+import { PageContainer } from '@/shared/ui/page-container';
 
 type StatusFilter = AppointmentViewStatus | '';
 
@@ -52,9 +53,9 @@ export function MyAppointmentsPage() {
   const filteredHistory = filter ? history.filter((a) => a.status === filter) : history;
 
   return (
-    <main className="mx-auto max-w-3xl p-4">
+    <PageContainer>
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Moje wizyty</h1>
+        <h1 className="text-xl md:text-2xl font-semibold">Moje wizyty</h1>
         <Button asChild>
           <Link to="/pacjent/rezerwacja">Umów wizytę</Link>
         </Button>
@@ -97,6 +98,6 @@ export function MyAppointmentsPage() {
           </Tabs>
         )}
       </QueryState>
-    </main>
+    </PageContainer>
   );
 }

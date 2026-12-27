@@ -22,6 +22,7 @@ import { FormField } from '@/shared/ui/form';
 import { ErrorMessage } from '@/shared/ui/query-state';
 import { ScheduleGrid } from '@/shared/ui/schedule-grid/schedule-grid';
 import type { ScheduleAppointment, WorkingInterval } from '@/shared/ui/schedule-grid/types';
+import { PageContainer } from '@/shared/ui/page-container';
 
 const REFRESH_MS = 60_000;
 
@@ -80,8 +81,8 @@ export function ReceptionSchedulePage() {
   const failed = doctors.error ?? appointments.error ?? schedules.find((s) => s.error)?.error;
 
   return (
-    <main className="mx-auto max-w-7xl p-4">
-      <h1 className="mb-2 text-2xl font-semibold">Terminarz</h1>
+    <PageContainer width="wide">
+      <h1 className="mb-2 text-xl md:text-2xl font-semibold">Terminarz</h1>
       <nav aria-label="Wybór dnia" className="mb-3 flex flex-wrap items-end gap-2">
         <Button
           variant="outline"
@@ -276,6 +277,6 @@ export function ReceptionSchedulePage() {
           setSelectedId(undefined);
         }}
       />
-    </main>
+    </PageContainer>
   );
 }

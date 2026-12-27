@@ -9,6 +9,7 @@ import { DataTable } from '@/shared/ui/data-table';
 import { AlertDialog, Dialog } from '@/shared/ui/dialog';
 import { ErrorMessage, QueryState } from '@/shared/ui/query-state';
 import { useNotify } from '@/shared/ui/toaster';
+import { PageContainer } from '@/shared/ui/page-container';
 
 const TYPE_LABELS: Record<EmployeeResponse['type'], string> = {
   DOCTOR: 'Lekarz',
@@ -25,9 +26,9 @@ export function AdminEmployeesPage() {
   const [removing, setRemoving] = useState<EmployeeResponse | null>(null);
 
   return (
-    <main className="mx-auto max-w-5xl p-4">
+    <PageContainer width="wide">
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Pracownicy</h1>
+        <h1 className="text-xl md:text-2xl font-semibold">Pracownicy</h1>
         <Button
           onClick={() => {
             setEditing('new');
@@ -138,6 +139,6 @@ export function AdminEmployeesPage() {
           setRemoving(null);
         }}
       />
-    </main>
+    </PageContainer>
   );
 }

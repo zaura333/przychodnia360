@@ -18,6 +18,7 @@ import { Input, Select } from '@/shared/ui/fields';
 import { FormField } from '@/shared/ui/form';
 import { Pagination } from '@/shared/ui/pagination';
 import { QueryState } from '@/shared/ui/query-state';
+import { PageContainer } from '@/shared/ui/page-container';
 
 const PAGE_SIZE = 20;
 /** Okno zapytań backendu: do 32 dni włącznie. */
@@ -56,8 +57,8 @@ export function AdminAppointmentsPage() {
   const pageRows = rows.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
 
   return (
-    <main className="mx-auto max-w-5xl p-4">
-      <h1 className="mb-4 text-2xl font-semibold">Wizyty</h1>
+    <PageContainer width="wide">
+      <h1 className="mb-4 text-xl md:text-2xl font-semibold">Wizyty</h1>
       <form
         aria-label="Filtry wizyt"
         className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
@@ -155,6 +156,6 @@ export function AdminAppointmentsPage() {
           </>
         )}
       </QueryState>
-    </main>
+    </PageContainer>
   );
 }

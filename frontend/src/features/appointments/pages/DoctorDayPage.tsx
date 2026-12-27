@@ -3,6 +3,7 @@ import { AppointmentCard } from '../components/AppointmentCard';
 import { useMySchedule } from '@/features/staff';
 import { formatDayLong, parseInstant, today } from '@/shared/lib/datetime';
 import { QueryState } from '@/shared/ui/query-state';
+import { PageContainer } from '@/shared/ui/page-container';
 
 /** Dzienna lista wizyt lekarza (bez treści medycznych): godzina, usługa, pacjent, status. */
 export function DoctorDayPage() {
@@ -16,8 +17,8 @@ export function DoctorDayPage() {
     [schedule.data],
   );
   return (
-    <main className="mx-auto max-w-3xl p-4">
-      <h1 className="text-2xl font-semibold">Dzisiaj</h1>
+    <PageContainer>
+      <h1 className="text-xl md:text-2xl font-semibold">Dzisiaj</h1>
       <p className="mb-4 text-sm capitalize text-muted-foreground">{formatDayLong(day)}</p>
       <QueryState
         query={{
@@ -43,6 +44,6 @@ export function DoctorDayPage() {
           </ul>
         )}
       </QueryState>
-    </main>
+    </PageContainer>
   );
 }

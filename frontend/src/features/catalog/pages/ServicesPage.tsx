@@ -6,6 +6,7 @@ import type { ListServicesParams } from '@/shared/api/generated/model';
 import { useAuth } from '@/shared/api/session';
 import { Pagination } from '@/shared/ui/pagination';
 import { QueryState } from '@/shared/ui/query-state';
+import { PageContainer } from '@/shared/ui/page-container';
 
 const PAGE_SIZE = 12;
 
@@ -50,8 +51,8 @@ export function ServicesPage() {
   };
 
   return (
-    <main className="mx-auto max-w-5xl p-4">
-      <h1 className="mb-4 text-2xl font-semibold">Usługi</h1>
+    <PageContainer width="wide">
+      <h1 className="mb-4 text-xl md:text-2xl font-semibold">Usługi</h1>
       <ServiceFilters
         key={params.toString()}
         categories={categories.data ?? []}
@@ -95,6 +96,6 @@ export function ServicesPage() {
           </>
         )}
       </QueryState>
-    </main>
+    </PageContainer>
   );
 }

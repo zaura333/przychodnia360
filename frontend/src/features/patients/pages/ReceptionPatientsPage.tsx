@@ -7,6 +7,7 @@ import type { PatientResponse } from '@/shared/api/generated/model';
 import { Button } from '@/shared/ui/button';
 import { Dialog } from '@/shared/ui/dialog';
 import { useNotify } from '@/shared/ui/toaster';
+import { PageContainer } from '@/shared/ui/page-container';
 
 /** Pacjenci dla rejestratora (FR-50): wyszukiwanie, zakładanie i edycja danych kontaktowych. Bez danych medycznych. */
 export function ReceptionPatientsPage() {
@@ -15,9 +16,9 @@ export function ReceptionPatientsPage() {
   const update = useUpdatePatientContact();
   const notify = useNotify();
   return (
-    <main className="mx-auto max-w-3xl p-4">
+    <PageContainer>
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Pacjenci</h1>
+        <h1 className="text-xl md:text-2xl font-semibold">Pacjenci</h1>
         <Button
           onClick={() => {
             setCreating(true);
@@ -88,6 +89,6 @@ export function ReceptionPatientsPage() {
           />
         ) : null}
       </Dialog>
-    </main>
+    </PageContainer>
   );
 }

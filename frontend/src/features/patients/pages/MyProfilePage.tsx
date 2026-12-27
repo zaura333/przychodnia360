@@ -3,6 +3,7 @@ import { useMyPatient, useUpdateMyContact } from '../hooks';
 import { formatLocalDate, parseLocalDate } from '@/shared/lib/datetime';
 import { QueryState } from '@/shared/ui/query-state';
 import { useNotify } from '@/shared/ui/toaster';
+import { PageContainer } from '@/shared/ui/page-container';
 
 /** "Moje dane" pacjenta (FR-17): w 1a edytowalny jest tylko kontaktowy adres e-mail. */
 export function MyProfilePage() {
@@ -10,8 +11,8 @@ export function MyProfilePage() {
   const update = useUpdateMyContact();
   const notify = useNotify();
   return (
-    <main className="mx-auto max-w-xl p-4">
-      <h1 className="mb-4 text-2xl font-semibold">Moje dane</h1>
+    <PageContainer width="narrow">
+      <h1 className="mb-4 text-xl md:text-2xl font-semibold">Moje dane</h1>
       <QueryState query={patient} isEmpty={() => false}>
         {(p) => (
           <div className="flex flex-col gap-4">
@@ -39,6 +40,6 @@ export function MyProfilePage() {
           </div>
         )}
       </QueryState>
-    </main>
+    </PageContainer>
   );
 }

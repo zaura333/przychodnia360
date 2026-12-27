@@ -9,6 +9,7 @@ import { DataTable } from '@/shared/ui/data-table';
 import { AlertDialog, Dialog } from '@/shared/ui/dialog';
 import { ErrorMessage, QueryState } from '@/shared/ui/query-state';
 import { useNotify } from '@/shared/ui/toaster';
+import { PageContainer } from '@/shared/ui/page-container';
 
 /**
  * Placówki platformy (FR-43): lista, dodanie, dezaktywacja i konto administratora placówki. Obszar nie
@@ -23,9 +24,9 @@ export function TenantsPage() {
   const [deactivating, setDeactivating] = useState<TenantResponse | null>(null);
 
   return (
-    <main className="mx-auto max-w-4xl p-4">
+    <PageContainer width="wide">
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Placówki</h1>
+        <h1 className="text-xl md:text-2xl font-semibold">Placówki</h1>
         <Button
           onClick={() => {
             setCreating(true);
@@ -158,6 +159,6 @@ export function TenantsPage() {
           setDeactivating(null);
         }}
       />
-    </main>
+    </PageContainer>
   );
 }

@@ -7,6 +7,7 @@ import { NotFoundPage } from '@/app/pages/pages';
 import { ApiError } from '@/shared/api/apiError';
 import { today } from '@/shared/lib/datetime';
 import { QueryState } from '@/shared/ui/query-state';
+import { PageContainer } from '@/shared/ui/page-container';
 
 /** Grafik pracownika dla administratora (FR-34): edytor grafiku tygodniowego i wyjątków. */
 export function EmployeeSchedulePage() {
@@ -17,12 +18,12 @@ export function EmployeeSchedulePage() {
   if (schedule.error instanceof ApiError && schedule.error.status === 404) return <NotFoundPage />;
   const employee = employees.data?.find((e) => e.id === id);
   return (
-    <main className="mx-auto flex max-w-5xl flex-col gap-8 p-4">
+    <PageContainer width="wide" className="flex flex-col gap-8">
       <div>
         <Link className="text-sm underline" to="/administracja/pracownicy">
           Wróć do pracowników
         </Link>
-        <h1 className="mt-2 text-2xl font-semibold">
+        <h1 className="mt-2 text-xl md:text-2xl font-semibold">
           Grafik{employee ? `: ${employee.firstName} ${employee.lastName}` : ''}
         </h1>
       </div>
@@ -34,6 +35,6 @@ export function EmployeeSchedulePage() {
           </>
         )}
       </QueryState>
-    </main>
+    </PageContainer>
   );
 }

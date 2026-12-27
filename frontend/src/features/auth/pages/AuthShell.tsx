@@ -8,7 +8,7 @@ export function AuthShell({ title, children }: { title: string; children: ReactN
       <div className="flex justify-center">
         <Logo className="h-12" />
       </div>
-      <h1 className="text-2xl font-semibold">{title}</h1>
+      <h1 className="text-xl md:text-2xl font-semibold">{title}</h1>
       {children}
     </main>
   );

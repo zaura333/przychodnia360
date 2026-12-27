@@ -6,6 +6,7 @@ import { today, weekStart } from '@/shared/lib/datetime';
 import { toGridAppointment } from '@/shared/lib/appointment-view';
 import { QueryState } from '@/shared/ui/query-state';
 import { WeekNav } from '@/shared/ui/week-nav';
+import { PageContainer } from '@/shared/ui/page-container';
 
 /** Własny grafik lekarza na tydzień (FR-14): przedziały pracy jako tło, wizyty jako bloki. */
 export function MySchedulePage() {
@@ -18,8 +19,8 @@ export function MySchedulePage() {
     [schedule.data],
   );
   return (
-    <main className="mx-auto max-w-6xl p-4">
-      <h1 className="mb-4 text-2xl font-semibold">Mój grafik</h1>
+    <PageContainer width="wide">
+      <h1 className="mb-4 text-xl md:text-2xl font-semibold">Mój grafik</h1>
       <WeekNav start={start} onChange={setStart} />
       <QueryState query={schedule} isEmpty={() => false}>
         {(data) => (
@@ -32,6 +33,6 @@ export function MySchedulePage() {
           />
         )}
       </QueryState>
-    </main>
+    </PageContainer>
   );
 }

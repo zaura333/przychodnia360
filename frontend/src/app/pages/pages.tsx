@@ -1,13 +1,14 @@
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router';
 import { Button } from '@/shared/ui/button';
 import { Skeleton } from '@/shared/ui/display';
+import { PageContainer } from '@/shared/ui/page-container';
 
 function Page({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
-    <main className="mx-auto max-w-2xl p-8">
-      <h1 className="text-2xl font-semibold">{title}</h1>
+    <PageContainer width="narrow">
+      <h1 className="text-xl md:text-2xl font-semibold">{title}</h1>
       {children ? <div className="mt-3 text-sm text-muted-foreground">{children}</div> : null}
-    </main>
+    </PageContainer>
   );
 }
 
@@ -62,7 +63,7 @@ export function StartupScreen() {
       role="status"
       aria-busy="true"
       aria-label="Ładowanie aplikacji"
-      className="mx-auto max-w-2xl p-8"
+      className="mx-auto max-w-2xl p-4 md:p-6 lg:p-8"
     >
       <Skeleton className="h-8 w-1/2" />
       <Skeleton className="mt-4 h-32 w-full" />

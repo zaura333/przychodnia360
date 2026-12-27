@@ -11,6 +11,7 @@ import { AlertDialog, Dialog } from '@/shared/ui/dialog';
 import { Pagination } from '@/shared/ui/pagination';
 import { ErrorMessage, QueryState } from '@/shared/ui/query-state';
 import { useNotify } from '@/shared/ui/toaster';
+import { PageContainer } from '@/shared/ui/page-container';
 
 const PAGE_SIZE = 20;
 
@@ -29,9 +30,9 @@ export function AdminServicesPage() {
   const names = new Map((categories.data ?? []).map((c) => [c.id, c.name]));
 
   return (
-    <main className="mx-auto max-w-5xl p-4">
+    <PageContainer width="wide">
       <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Usługi</h1>
+        <h1 className="text-xl md:text-2xl font-semibold">Usługi</h1>
         <Button
           disabled={(categories.data ?? []).length === 0}
           onClick={() => {
@@ -133,6 +134,6 @@ export function AdminServicesPage() {
           setRemoving(null);
         }}
       />
-    </main>
+    </PageContainer>
   );
 }

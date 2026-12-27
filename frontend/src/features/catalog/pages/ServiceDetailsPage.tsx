@@ -6,6 +6,7 @@ import { ApiError } from '@/shared/api/apiError';
 import { formatDuration, formatPrice } from '@/shared/lib/format';
 import { Button } from '@/shared/ui/button';
 import { QueryState } from '@/shared/ui/query-state';
+import { PageContainer } from '@/shared/ui/page-container';
 
 /** Szczegóły usługi (FR-22). Usługa z innej placówki lub nieistniejąca to strona 404. */
 export function ServiceDetailsPage() {
@@ -15,11 +16,11 @@ export function ServiceDetailsPage() {
   if (service.error instanceof ApiError && service.error.status === 404) return <NotFoundPage />;
   const names = new Map((categories.data ?? []).map((c) => [c.id, c.name]));
   return (
-    <main className="mx-auto max-w-2xl p-4">
+    <PageContainer width="narrow">
       <QueryState query={service} isEmpty={() => false}>
         {(s) => (
           <article className="flex flex-col gap-3">
-            <h1 className="text-2xl font-semibold">{s.name}</h1>
+            <h1 className="text-xl md:text-2xl font-semibold">{s.name}</h1>
             <p className="text-sm text-muted-foreground">{names.get(s.categoryId) ?? ''}</p>
             {s.description ? <p>{s.description}</p> : null}
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
@@ -41,6 +42,6 @@ export function ServiceDetailsPage() {
           </article>
         )}
       </QueryState>
-    </main>
+    </PageContainer>
   );
 }
