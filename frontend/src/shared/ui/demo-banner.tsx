@@ -7,7 +7,7 @@ export function DemoBanner({ variant = 'default' }: { variant?: 'default' | 'p1'
     <div
       role="region"
       aria-label="Informacja o wersji demonstracyjnej"
-      className="bg-warning px-4 py-2 text-center text-sm font-medium text-warning-foreground"
+      className="bg-warning px-3 py-1 text-center text-xs font-medium sm:px-4 sm:py-2 sm:text-sm text-warning-foreground"
     >
       Wersja demonstracyjna. Dane wyłącznie syntetyczne. Nie wprowadzaj prawdziwych danych osobowych
       ani medycznych.

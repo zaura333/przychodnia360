@@ -1,4 +1,5 @@
 import { Link, NavLink, Navigate, Outlet, useLocation, useNavigate } from 'react-router';
+import { MobileMenu } from '@/app/layouts/mobile-menu';
 import { StartupScreen, ForbiddenPage } from '@/app/pages/pages';
 import { NAVIGATION } from '@/app/navigation';
 import { areaForPath } from '@/app/areas';
@@ -26,11 +27,7 @@ export function RootLayout() {
 }
 
 export function PublicLayout() {
-  return (
-    <div className="min-h-[calc(100vh-2.5rem)]">
-      <Outlet />
-    </div>
-  );
+  return <Outlet />;
 }
 
 /** Nagłówek z placówką i użytkownikiem, menu z navigation.ts i wylogowanie. */
@@ -38,35 +35,53 @@ export function AppLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   if (!user) return null;
+  const links = NAVIGATION[user.role].map((item) => (
+    <NavLink
+      key={item.to}
+      to={item.to}
+      end
+      className="touch-target inline-flex items-center rounded-md px-3 text-sm hover:bg-muted aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground"
+    >
+      {item.label}
+    </NavLink>
+  ));
+  const account = (
+    <>
+      <span className="text-sm text-muted-foreground lg:max-xl:hidden">
+        {ROLE_LABELS[user.role]}
+      </span>
+      <Button
+        variant="outline"
+        onClick={() => {
+          void logout().then(() => navigate('/logowanie', { replace: true }));
+        }}
+      >
+        Wyloguj
+      </Button>
+    </>
+  );
   return (
     <div>
-      <header className="flex flex-wrap items-center gap-4 border-b border-border px-4 py-3">
-        <Link to="/" className="touch-target inline-flex items-center gap-3 font-semibold">
+      <header className="flex items-center gap-4 border-b border-border px-4 py-3 lg:flex-wrap">
+        <Link to="/" className="touch-target inline-flex min-w-0 items-center gap-3 font-semibold">
           {/* Linia bazowa napisu w logo równo z tekstem menu (plus wystaje ponad wiersz) */}
           <Logo className="h-9 sm:h-11 sm:-translate-y-[21%]" />
-          {user.tenantName ? <span>{user.tenantName}</span> : null}
+          {user.tenantName ? (
+            <span className="truncate lg:max-xl:max-w-48">{user.tenantName}</span>
+          ) : null}
         </Link>
-        <nav aria-label="Menu główne" className="flex flex-1 flex-wrap gap-2">
-          {NAVIGATION[user.role].map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end
-              className="touch-target inline-flex items-center rounded-md px-3 text-sm hover:bg-muted aria-[current=page]:bg-accent aria-[current=page]:text-accent-foreground"
-            >
-              {item.label}
-            </NavLink>
-          ))}
+        <nav aria-label="Menu główne" className="hidden flex-1 flex-wrap gap-2 lg:flex">
+          {links}
         </nav>
-        <span className="text-sm text-muted-foreground">{ROLE_LABELS[user.role]}</span>
-        <Button
-          variant="outline"
-          onClick={() => {
-            void logout().then(() => navigate('/logowanie', { replace: true }));
-          }}
-        >
-          Wyloguj
-        </Button>
+        <div className="hidden items-center gap-4 lg:flex">{account}</div>
+        <MobileMenu>
+          <nav aria-label="Menu główne" className="flex flex-col gap-1">
+            {links}
+          </nav>
+          <div className="flex flex-col items-start gap-2 border-t border-border pt-4">
+            {account}
+          </div>
+        </MobileMenu>
       </header>
       <Outlet />
     </div>
