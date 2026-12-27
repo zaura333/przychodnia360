@@ -109,3 +109,20 @@ test('gdy odświeżanie sesji zawodzi błędem sieci, logowanie pokazuje komunik
   await page.goto('/logowanie');
   await expect(page.getByRole('alert')).toContainText('Nie można połączyć z serwerem');
 });
+
+test('czcionki marki ładują się z własnej domeny, bez naruszeń CSP', async ({ page }) => {
+  await refresh401(page);
+  const csp = await trackCsp(page);
+  await page.goto('/logowanie');
+  const heading = page.getByRole('heading', { name: 'Logowanie' });
+  await expect(heading).toHaveCSS('font-family', /^"?Lexend Variable/);
+  await expect(page.locator('body')).toHaveCSS('font-family', /^"?Open Sans Variable/);
+  const loaded = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.fonts]
+      .filter((f) => f.status === 'loaded')
+      .map((f) => f.family.replaceAll('"', ''));
+  });
+  expect(loaded).toEqual(expect.arrayContaining(['Lexend Variable', 'Open Sans Variable']));
+  expect(await csp.violations()).toEqual([]);
+});

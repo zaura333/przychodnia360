@@ -61,5 +61,10 @@ export default defineConfig({
     headers: security.headers,
     proxy: { '/api': { target: backend, changeOrigin: false } },
   },
-  build: { manifest: true, sourcemap: false },
+  build: {
+    manifest: true,
+    sourcemap: false,
+    // Czcionek nie wstawiamy jako data: (CSP font-src 'self' by je zablokował)
+    assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined),
+  },
 });

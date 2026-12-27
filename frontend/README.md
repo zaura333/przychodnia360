@@ -44,7 +44,7 @@ e2e/                       testy Playwright (smoke, CSP)
 
 ## Marka: kolory i czcionki
 
-> Kolory są wdrożone jako tokeny w `styles/globals.css` (dla zielonego tła z białym tekstem w jasnym motywie użyto ciemniejszego `#1f7800`). **Czcionki nie są jeszcze wdrożone**: aplikacja używa systemowych.
+> Kolory są wdrożone jako tokeny w `styles/globals.css` (dla zielonego tła z białym tekstem w jasnym motywie użyto ciemniejszego `#1f7800`). Czcionki pochodzą z pakietów `@fontsource-variable` i są serwowane z naszej domeny.
 
 ### Kolory
 
@@ -78,7 +78,7 @@ Czcionki muszą być serwowane z naszej domeny (CSP `font-src 'self'`).
 - **Komunikaty błędów tylko przez `describeError()`**; `error.detail` nie trafia do JSX (lint).
 - **Uprawnienia w UI to wygoda**, nie zabezpieczenie: dostęp do danych egzekwuje backend.
 - **CSP bez wyjątków** (`style-src 'self'`, `script-src 'self'`). Komponenty, które wstrzykują `<style>` w czasie działania, są wykluczone: `ScrollArea` i `Select` z Radix, `Dialog` z Radix (blokada przewijania), Sonner. Zamiast nich: natywne przewijanie (`overflow-auto`), natywny `<select>`, natywny `<dialog>`, własny `Toaster`, `DropdownMenu` z `modal={false}`.
-- **Czcionki systemowe**, żadnych zasobów spoza domeny.
+- **Czcionki z własnej domeny** (Lexend, Open Sans), żadnych zasobów spoza domeny.
 
 ## Lista kontrolna: jak dodać ekran
 

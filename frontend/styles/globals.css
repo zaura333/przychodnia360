@@ -80,9 +80,11 @@
   --color-warning-foreground: var(--warning-foreground);
   --color-info: var(--info);
   --color-info-foreground: var(--info-foreground);
-  /* Systemowy stos czcionek: bez zewnętrznych dostawców (CSP, prywatność) */
+  /* Czcionki marki z własnej domeny (pakiety @fontsource-variable, import w main.tsx) */
   --font-sans:
-    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+    'Open Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif;
+  --font-heading: 'Lexend Variable', var(--font-sans);
 }
 
 @layer base {
@@ -96,6 +98,10 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
+  }
+  h1,
+  h2 {
+    font-family: var(--font-heading);
   }
   /* Widoczny pierścień fokusu o kontraście z tokenu ring */
   :focus-visible {
