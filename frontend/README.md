@@ -44,7 +44,7 @@ e2e/                       testy Playwright (smoke, CSP)
 
 ## Marka: kolory i czcionki
 
-> Założenia identyfikacji wizualnej. **Nie są jeszcze wdrożone w kodzie**: aktualne tokeny są w `styles/globals.css`, a aplikacja używa czcionek systemowych.
+> Kolory są wdrożone jako tokeny w `styles/globals.css` (dla zielonego tła z białym tekstem w jasnym motywie użyto ciemniejszego `#1f7800`). **Czcionki nie są jeszcze wdrożone**: aplikacja używa systemowych.
 
 ### Kolory
 

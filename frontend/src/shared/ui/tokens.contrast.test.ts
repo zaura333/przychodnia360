@@ -32,8 +32,10 @@ const TEXT_PAIRS: [string, string][] = [
   ['muted-foreground', 'muted'],
   ['foreground', 'muted'],
   ['primary-foreground', 'primary'],
+  ['primary-foreground', 'primary-hover'],
   ['secondary-foreground', 'secondary'],
   ['accent-foreground', 'accent'],
+  ['accent-foreground', 'muted'], // tekst w kolorze marki na wyszarzonym tle
   ['destructive-foreground', 'destructive'],
   ['success-foreground', 'success'],
   ['warning-foreground', 'warning'],
@@ -43,9 +45,10 @@ const TEXT_PAIRS: [string, string][] = [
 const GRAPHIC_PAIRS: [string, string][] = [
   ['input', 'background'],
   ['ring', 'background'],
+  ['brand-green', 'background'],
 ];
 /** Tokeny dekoracyjne bez wymogu kontrastu (jawnie, żeby nowy token nie zostawał niezauważony). */
-const DECORATIVE = ['border'];
+const DECORATIVE = ['border', 'brand-orange'];
 
 describe.each([
   [':root', 'jasny'],
