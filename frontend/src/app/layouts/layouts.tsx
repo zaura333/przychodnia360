@@ -7,6 +7,7 @@ import { can, ROLE_LABELS } from '@/shared/lib/permissions';
 import { Button } from '@/shared/ui/button';
 import { DemoBanner } from '@/shared/ui/demo-banner';
 import { ErrorBoundary } from '@/shared/ui/error-boundary';
+import { Logo } from '@/shared/ui/logo';
 import { SlowBackendNotice } from '@/shared/ui/slow-backend-notice';
 import { Toaster } from '@/shared/ui/toaster';
 
@@ -39,9 +40,11 @@ export function AppLayout() {
   if (!user) return null;
   return (
     <div>
-      <header className="flex flex-wrap items-center gap-4 border-b border-border px-4 py-2">
-        <Link to="/" className="font-semibold">
-          {user.tenantName ?? 'Przychodnia360'}
+      <header className="flex flex-wrap items-center gap-4 border-b border-border px-4 py-3">
+        <Link to="/" className="touch-target inline-flex items-center gap-3 font-semibold">
+          {/* Linia bazowa napisu w logo równo z tekstem menu (plus wystaje ponad wiersz) */}
+          <Logo className="h-9 sm:h-11 sm:-translate-y-[21%]" />
+          {user.tenantName ? <span>{user.tenantName}</span> : null}
         </Link>
         <nav aria-label="Menu główne" className="flex flex-1 flex-wrap gap-2">
           {NAVIGATION[user.role].map((item) => (
